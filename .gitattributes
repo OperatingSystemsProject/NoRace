@@ -1,0 +1,6 @@
+# Windows'ta da satır sonları LF kalsın, yoksa Ubuntu'da sorun çıkarıyor
+*.c    text eol=lf
+*.h    text eol=lf
+*.txt  text eol=lf
+*.md   text eol=lf
+Makefile text eol=lf

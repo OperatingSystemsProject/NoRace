@@ -1,0 +1,26 @@
+//Deney 3: Kilitlenme
+//--unsafe ile çalıştırılmalı. C3 ve C5 önce A sonra B kilidini, C4 ise önce B
+//sonra A kilidini alıyor. Sıraları ters olduğu için birbirlerini bekliyorlar.
+A[5]
+B[5]
+t:60
+
+P1>A
+P2>A
+P3>B
+P4>B
+A>C1
+B>C2
+A>C3>B
+B>C4>A
+A>C5>B
+
+P1:10
+P2:10
+P3:10
+P4:10
+C1:10
+C2:10
+C3:10
+C4:10
+C5:10
