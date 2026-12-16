@@ -22,6 +22,11 @@ typedef struct {
 typedef struct {
     int            thread_id;  // system->config.threads içindeki indis
     SystemContext *system;
+
+    // Bu iş parçacığının tamponlara kaç öğe ekleyip kaç öğe aldığı. Herkes yalnızca
+    // kendininkini değiştirir, main hepsi bittikten sonra toplar.
+    long           added;
+    long           removed;
 } ThreadContext;
 
 #endif

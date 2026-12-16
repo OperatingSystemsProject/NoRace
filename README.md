@@ -4,7 +4,7 @@
 Sınırlı tamponlar üzerinde çalışan çok iş parçacıklı üretici-tüketici sistemi
 ve kilitlenme (deadlock) tespiti. C ve pthread ile yazılmıştır.
 
-> Durum: proje iskeleti. Modüllerin içi henüz yazılmadı.
+> Durum: geliştirme aşamasında.
 
 ## Derleme (Ubuntu / WSL)
 
@@ -18,6 +18,13 @@ make
 ```bash
 ./norace configs/deney1.txt
 ./norace configs/deney3.txt --unsafe   # bilerek kilitlenen deney
+```
+
+Ayrıntıları ekran yerine dosyaya yazmak için:
+
+```bash
+mkdir -p logs
+./norace configs/deney1.txt --log logs/deney1.txt
 ```
 
 ## Dosyalar

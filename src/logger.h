@@ -12,7 +12,10 @@ typedef enum {
     LOG_ERROR
 } LogType;
 
-// path NULL ise yalnızca ekrana yazar. Başarılıysa 0, dosya açılamazsa -1 döner.
+// path NULL ise her şeyi ekrana yazar. Dosya verilirse ayrıntılar dosyaya gider, ekranda
+// yalnızca genel bilgiler, kilitlenmeler ve hatalar görünür; saniyede binlerce satır
+// ekrana basmak programı yavaşlatıp ölçümleri bozardı.
+// Başarılıysa 0, dosya açılamazsa -1 döner.
 int logger_init(const char *path);
 
 // Tek satır yazar, kullanımı printf gibi:

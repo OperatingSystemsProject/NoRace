@@ -33,12 +33,13 @@ typedef struct {
     sem_t        empty;     // başlangıçta capacity
     sem_t        full;      // başlangıçta 0
     TrackedLock  lock;      // items, in, out ve count'u korur
-    atomic_bool *running;   // SystemContext'teki running
+    const Config *config;  // loglarda iş parçacığının adını yazabilmek için
+    atomic_bool *running;  // SystemContext'teki running
 } Buffer;
 
 // Başarılıysa 0, hata varsa -1 döner.
-int  buffer_init(Buffer *buffer, const char *name, int capacity,
-                 atomic_bool *running);
+int  buffer_init(Buffer *buffer, const BufferConfig *settings,
+                 const Config *config, atomic_bool *running);
 void buffer_destroy(Buffer *buffer);
 
 // Tampon doluysa yer açılana kadar bekler, sonra öğeyi ekler.
@@ -54,11 +55,12 @@ BufferResult buffer_get(Buffer *buffer, int *item, int thread_id);
 BufferResult buffer_transfer_nested(Buffer *source, Buffer *target,
                                     int *item, int thread_id);
 
-// Kilidi alıp o anki durumu okurlar. Cevap geldiğinde durum değişmiş olabilir;
-// "boşsa ekle" gibi kararları bunlarla değil buffer_put ve buffer_get ile veriyoruz.
-bool buffer_is_full(Buffer *buffer, int thread_id);
-bool buffer_is_empty(Buffer *buffer, int thread_id);
-int  buffer_count(Buffer *buffer, int thread_id);
+// Dolu/boş kontrolü ve içindeki öğe sayısı. Kilidi kendileri almaz: ya kilit zaten
+// bizdeyken ya da bütün iş parçacıkları bittikten sonra çağrılmalı. Yoksa biz okurken
+// başkası değiştirebilir.
+bool buffer_is_full(const Buffer *buffer);
+bool buffer_is_empty(const Buffer *buffer);
+int  buffer_count(const Buffer *buffer);
 
 // Kapanışta semaforda bekleyenleri uyandırır, yoksa program hiç kapanmazdı.
 // running false yapıldıktan SONRA çağrılmalı; uyanan ilk iş olarak ona bakıyor.
