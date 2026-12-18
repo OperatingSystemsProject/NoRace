@@ -42,7 +42,8 @@ mkdir -p logs
 Kodlar `src` klasöründe. `configs` klasöründe örnek ayar dosyası ve 5 deneyin ayarları, `docs` klasöründe rapor var.
 
 ## Grup üyeleri
+-Gizem Molla
 -Rana Nil Birinci
 -Elif Avcu
--Gizem Molla
+
 
