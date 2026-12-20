@@ -39,6 +39,15 @@ typedef struct {
     int    thread_count;
     int    waiting_for[MAX_THREADS];    // beklediği kilidin id'si, yoksa NO_LOCK
     double waiting_since[MAX_THREADS];  // beklemeye başladığı an (now_ms)
+
+    // Kurban seçilmiş ama henüz uyanmamış olanlar. Aynı kilitlenmeyi iki kez
+    // saymamak için.
+    bool   victim_pending[MAX_THREADS];
+
+    // Tamponda bekleyenler (doluysa yer, boşsa öğe). Deney 5 için gerekiyor.
+    int    buffer_wait[MAX_THREADS];        // beklediği tamponun kilit id'si, yoksa NO_LOCK
+    bool   buffer_wait_space[MAX_THREADS];  // true: yer bekliyor, false: öğe bekliyor
+    double buffer_wait_since[MAX_THREADS];
 } LockSnapshot;
 
 // Kayıt tablosunu hazırlar. Kilitleri oluşturmadan önce bir kez çağrılır.
@@ -60,5 +69,10 @@ void lock_get_snapshot(LockSnapshot *snapshot);
 
 // Bu iş parçacığını kurban seçer: beklediği lock_acquire, LOCK_VICTIM ile döner.
 void lock_set_victim(int thread_id);
+
+// buffer.c, tamponda beklemeye başlarken ve bitince çağırır. Sadece kayıt tutar.
+// waiting_for_space: tampon dolu olduğu için yer bekleniyorsa true.
+void lock_note_buffer_wait(int thread_id, int lock_id, bool waiting_for_space);
+void lock_clear_buffer_wait(int thread_id);
 
 #endif
