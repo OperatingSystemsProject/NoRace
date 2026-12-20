@@ -8,7 +8,6 @@
 #include "logger.h"
 #include "metrics.h"
 
-// buffer_transfer_nested'in beklemeleri, neden gerektikleri orada anlatılıyor.
 #define NESTED_PAUSE_MS 10
 #define VICTIM_PAUSE_MS 5
 
@@ -28,7 +27,7 @@ int buffer_init(Buffer *buffer, const BufferConfig *settings,
         return -1;
     }
 
-    // Başlangıçta bütün yerler boş: empty = capacity, full = 0.
+    // Başlangıçta bütün yerler boş
     if (sem_init(&buffer->empty, 0, (unsigned int)settings->capacity) != 0) {
         free(buffer->items);
         return -1;
@@ -56,7 +55,6 @@ void buffer_destroy(Buffer *buffer)
     buffer->items = NULL;
 }
 
-// ---------------- DURUM KONTROLÜ ----------------
 
 bool buffer_is_full(const Buffer *buffer)
 {
@@ -73,7 +71,7 @@ int buffer_count(const Buffer *buffer)
     return buffer->count;
 }
 
-// ---------------- YARDIMCI FONKSİYONLAR ----------------
+
 
 static const char *thread_name(const Buffer *buffer, int thread_id)
 {
@@ -92,13 +90,17 @@ static BufferResult wait_turn(Buffer *buffer, sem_t *semaphore,
     if (sem_trywait(semaphore) != 0) {
         log_event(LOG_LOCK, thread_name(buffer, thread_id),
                   "%s tamponu %s, bekliyor", buffer->name, state);
+        // İzleyici bekleyenleri görebilsin diye kaydediyoruz.
+        lock_note_buffer_wait(thread_id, buffer->lock.id, semaphore == &buffer->empty);
 
         // sem_wait bir sinyalle yarıda kesilirse EINTR döner, o durumda tekrar bekliyoruz.
         while (sem_wait(semaphore) != 0) {
             if (errno != EINTR) {
+                lock_clear_buffer_wait(thread_id);
                 return BUFFER_ERROR;
             }
         }
+        lock_clear_buffer_wait(thread_id);
     }
     metrics_record_wait(thread_id, WAIT_BUFFER, now_ms() - start);
 
@@ -153,7 +155,6 @@ static int remove_item(Buffer *buffer, int thread_id)
     return item;
 }
 
-// ---------------- EKLEME VE ÇIKARMA ----------------
 
 BufferResult buffer_put(Buffer *buffer, int item, int thread_id)
 {
@@ -167,7 +168,7 @@ BufferResult buffer_put(Buffer *buffer, int item, int thread_id)
         return BUFFER_ERROR;
     }
 
-    // ---- kritik bölge başı ----
+    // kritik bölge başı
     // Semafor yer olduğunu söylediği için burada tampon dolu olamaz. Yine de bakıyoruz:
     // doluysa senkronizasyonda hata var demektir, öğelerin üstüne yazmaktansa duralım.
     if (buffer_is_full(buffer)) {
@@ -175,7 +176,7 @@ BufferResult buffer_put(Buffer *buffer, int item, int thread_id)
     } else {
         insert_item(buffer, item, thread_id);
     }
-    // ---- kritik bölge sonu ----
+    //kritik bölge sonu
 
     lock_release(&buffer->lock, thread_id);
     if (result == BUFFER_OK) {
@@ -196,13 +197,13 @@ BufferResult buffer_get(Buffer *buffer, int *item, int thread_id)
         return BUFFER_ERROR;
     }
 
-    // ---- kritik bölge başı ----
+    // kritik bölge başı
     if (buffer_is_empty(buffer)) {
         result = BUFFER_ERROR;
     } else {
         *item = remove_item(buffer, thread_id);
     }
-    // ---- kritik bölge sonu ----
+    // kritik bölge sonu
 
     lock_release(&buffer->lock, thread_id);
     if (result == BUFFER_OK) {
