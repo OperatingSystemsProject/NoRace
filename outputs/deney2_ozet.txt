@@ -1,0 +1,40 @@
+[   0.003] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
+[   0.005] [BİLGİ   ] main: 20 iş parçacığı başladı, süre 60 sn
+[  60.006] [BİLGİ   ] main: iş parçacıkları durduruluyor
+[  60.100] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
+[  60.102] [BİLGİ   ] izleyici: özet: A kilidi: 98 kontrolde çekişme, aynı anda en çok 15 bekleyen; A tamponu: 3 kontrolde çekişme, en çok 7 bekleyen
+[  60.106] [BİLGİ   ] main: eklenen 54042 = alınan 54036 + tamponda kalan 6: doğru
+
+==================== PERFORMANS RAPORU ====================
+Thread   Uretilen Tuketilen    Tampon(ms)    Kilit(ms)     Bloke(ms)
+-----------------------------------------------------------
+P1           5409        0        467.98      3993.86       4461.84
+P2           5418        0        383.65      3899.99       4283.64
+P3           5418        0        369.77      3978.32       4348.08
+P4           5389        0        376.82      4277.70       4654.52
+P5           5380        0        488.47      4238.58       4727.05
+P6           5409        0        338.51      4087.06       4425.58
+P7           5401        0        396.97      4120.66       4517.62
+P8           5408        0        411.08      4039.50       4450.58
+P9           5396        0        392.16      4197.21       4589.37
+P10          5414        0        278.12      4079.12       4357.24
+C1              0     5395       1161.30      3380.56       4541.86
+C2              0     5407       1165.20      3230.39       4395.58
+C3              0     5416        997.38      3408.18       4405.55
+C4              0     5402       1162.95      3336.79       4499.73
+C5              0     5400       1128.70      3371.31       4500.00
+C6              0     5409       1160.82      3246.85       4407.67
+C7              0     5399       1220.28      3361.43       4581.71
+C8              0     5406       1229.61      3214.17       4443.78
+C9              0     5394       1150.03      3391.20       4541.23
+C10             0     5408       1177.85      3227.43       4405.29
+-----------------------------------------------------------
+Calisma suresi      : 60.00 sn
+Toplam uretim       : 54042 oge
+Toplam tuketim      : 54036 oge
+Verim (Throughput)  : 900.57 oge/sn
+Ortalama bekleme    : 0.414 ms (islem basina)
+Toplam bloke suresi : 89537.93 ms (tampon: 15457.64 ms, kilit: 74080.29 ms)
+Kilitlenme (Deadlock): 0 kez (0.000 /sn)
+CPU kullanimi       : 12.45% (user: 2.617 sn, sys: 4.853 sn)
+===========================================================

@@ -1,0 +1,33 @@
+[   0.001] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
+[   0.002] [BİLGİ   ] main: 12 iş parçacığı başladı, süre 60 sn
+[  60.003] [BİLGİ   ] main: iş parçacıkları durduruluyor
+[  60.112] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
+[  60.114] [BİLGİ   ] izleyici: özet: A kilidi: 0 kontrolde çekişme, aynı anda en çok 0 bekleyen; A tamponu: 597 kontrolde çekişme, en çok 4 bekleyen
+[  60.118] [BİLGİ   ] izleyici: özet: B kilidi: 0 kontrolde çekişme, aynı anda en çok 0 bekleyen; B tamponu: 597 kontrolde çekişme, en çok 6 bekleyen
+[  60.121] [BİLGİ   ] main: eklenen 3579 = alınan 3579 + tamponda kalan 0: doğru
+
+==================== PERFORMANS RAPORU ====================
+Thread   Uretilen Tuketilen    Tampon(ms)    Kilit(ms)     Bloke(ms)
+-----------------------------------------------------------
+P1            598        0          0.20        41.68         41.88
+P2            597        0          0.22        33.49         33.71
+C1            596      596      53651.55        71.80      53723.35
+C2            596      596      53707.75        47.62      53755.37
+C3            198      198      57895.17        23.07      57918.24
+C4            200      200      57876.59        29.44      57906.03
+C5            199      199      57875.76        31.03      57906.79
+C6            199      199      57886.13        23.50      57909.63
+C7            198      198      57892.94        33.01      57925.94
+C8            198      198      57899.03        31.78      57930.81
+C9              0      596      53760.09        36.60      53796.69
+C10             0      599      53742.93        45.31      53788.24
+-----------------------------------------------------------
+Calisma suresi      : 60.00 sn
+Toplam uretim       : 3579 oge
+Toplam tuketim      : 3579 oge
+Verim (Throughput)  : 59.65 oge/sn
+Ortalama bekleme    : 39.274 ms (islem basina)
+Toplam bloke suresi : 562636.69 ms (tampon: 562188.35 ms, kilit: 448.34 ms)
+Kilitlenme (Deadlock): 0 kez (0.000 /sn)
+CPU kullanimi       : 0.99% (user: 0.246 sn, sys: 0.349 sn)
+===========================================================

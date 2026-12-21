@@ -1,0 +1,24 @@
+[   0.003] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
+[   0.005] [BİLGİ   ] main: 4 iş parçacığı başladı, süre 60 sn
+[  60.006] [BİLGİ   ] main: iş parçacıkları durduruluyor
+[  60.076] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
+[  60.078] [BİLGİ   ] izleyici: özet: A kilidi: 7 kontrolde çekişme, aynı anda en çok 2 bekleyen; A tamponu: 0 kontrolde çekişme, en çok 1 bekleyen
+[  60.079] [BİLGİ   ] main: eklenen 11466 = alınan 11463 + tamponda kalan 3: doğru
+
+==================== PERFORMANS RAPORU ====================
+Thread   Uretilen Tuketilen    Tampon(ms)    Kilit(ms)     Bloke(ms)
+-----------------------------------------------------------
+P1           5728        0         31.76       733.11        764.87
+P2           5738        0         19.79       700.00        719.78
+C1              0     5722        132.21       701.25        833.46
+C2              0     5741         68.53       657.96        726.49
+-----------------------------------------------------------
+Calisma suresi      : 60.00 sn
+Toplam uretim       : 11466 oge
+Toplam tuketim      : 11463 oge
+Verim (Throughput)  : 191.04 oge/sn
+Ortalama bekleme    : 0.066 ms (islem basina)
+Toplam bloke suresi : 3044.60 ms (tampon: 252.29 ms, kilit: 2792.31 ms)
+Kilitlenme (Deadlock): 0 kez (0.000 /sn)
+CPU kullanimi       : 2.22% (user: 0.722 sn, sys: 0.611 sn)
+===========================================================
