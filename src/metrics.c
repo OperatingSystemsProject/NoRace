@@ -12,9 +12,7 @@ typedef struct {
   long produced;
   long consumed;
   double buffer_wait_ms;
-  long buffer_wait_count;
   double lock_wait_ms;
-  long lock_wait_count;
 } ThreadMetrics;
 
 static const Config *metrics_config = NULL;
@@ -60,10 +58,8 @@ void metrics_record_wait(int thread_id, WaitType type, double ms) {
 
   if (type == WAIT_BUFFER) {
     stats[thread_id].buffer_wait_ms += ms;
-    stats[thread_id].buffer_wait_count++;
   } else if (type == WAIT_LOCK) {
     stats[thread_id].lock_wait_ms += ms;
-    stats[thread_id].lock_wait_count++;
   }
 }
 
@@ -91,9 +87,7 @@ void metrics_report(double elapsed_s) {
   long total_produced = 0;
   long total_consumed = 0;
   double total_buffer_ms = 0.0;
-  long total_buffer_cnt = 0;
   double total_lock_ms = 0.0;
-  long total_lock_cnt = 0;
 
   printf("\n==================== PERFORMANS RAPORU ====================\n");
   printf("%-8s %8s %8s %13s %12s %13s\n", "Thread", "Uretilen", "Tuketilen",
@@ -107,9 +101,7 @@ void metrics_report(double elapsed_s) {
     total_produced += m->produced;
     total_consumed += m->consumed;
     total_buffer_ms += m->buffer_wait_ms;
-    total_buffer_cnt += m->buffer_wait_count;
     total_lock_ms += m->lock_wait_ms;
-    total_lock_cnt += m->lock_wait_count;
 
     printf("%-8s %8ld %8ld %13.2f %12.2f %13.2f\n",
            metrics_config->threads[i].name, m->produced, m->consumed,
@@ -117,9 +109,11 @@ void metrics_report(double elapsed_s) {
   }
 
   double total_wait_ms = total_buffer_ms + total_lock_ms;
-  long total_wait_cnt = total_buffer_cnt + total_lock_cnt;
+  // Bir işlem, bir öğe eklemek ya da almak demek. Her işlemde hem tampon hem kilit
+  // beklenebiliyor, bu yüzden bekleme sayısına değil işlem sayısına bölüyoruz.
+  long total_ops = total_produced + total_consumed;
   double avg_wait_ms =
-      total_wait_cnt > 0 ? (total_wait_ms / (double)total_wait_cnt) : 0.0;
+      total_ops > 0 ? (total_wait_ms / (double)total_ops) : 0.0;
   double throughput = (double)total_consumed / elapsed_s;
   long deadlocks = atomic_load(&deadlock_count);
   double dl_per_sec = (double)deadlocks / elapsed_s;
