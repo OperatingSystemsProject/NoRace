@@ -175,7 +175,7 @@ LockResult lock_acquire(TrackedLock *lock, int thread_id)
             return LOCK_ERROR;
         }
 
-        // Kilit hâlâ başkasında. Kurban seçildiysek beklemeyi bırakıyoruz, çağıran
+        // Kilit daha bırakılmamış. Kurban seçildiysek beklemeyi bırakıyoruz, çağıran
         // elindeki diğer kilidi bırakacak.
         pthread_mutex_lock(&registry_mutex);
         bool chosen = victim[thread_id];

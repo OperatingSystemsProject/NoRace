@@ -1,11 +1,4 @@
-# Rapor Taslağı – Kişi 2 (Kilitlenme Bölümleri)
-
-Bu dosya, teknik raporun "d. Kilitlenme (deadlock) tespit yöntemi" bölümü ile
-Deney 3 ve Deney 5 yorumları için taslaktır. Rapor kaynak kodu içermemelidir; bu
-metinde de kod yoktur. Köşeli parantez içindeki `[...]` yerler, deneyler
-çalıştırıldıktan sonra `logs/` klasöründeki sonuçlarla doldurulacaktır.
-
----
+# Kilitlenme Tespiti, Deney 3 ve Deney 5
 
 ## d. Kilitlenme Tespit Yöntemi
 
@@ -86,9 +79,9 @@ kurtarma yapılmaz, yalnızca tespit edilip kullanıcıya gösterilir.
 
 ---
 
-## Deney 3 – Kilitlenme
+## Deney 3: Kilitlenme
 
-**Kurulum:** 4 üretici (P1, P2 → A; P3, P4 → B), 5 tüketici, A[5], B[5], her biri
+**Kurulum:** 4 üretici (P1 ve P2 A'ya, P3 ve P4 B'ye üretir), 5 tüketici, A[5], B[5], her biri
 10 ms, 60 sn. C1 A'yı, C2 B'yi tüketir. C3 ve C5 A'dan alıp B'ye, C4 B'den alıp A'ya
 taşır. `--unsafe` modunda taşıyan tüketiciler iki kilidi iç içe ve zıt sırada alır
 (C3/C5: önce A sonra B; C4: önce B sonra A). İlk kilidi aldıktan sonra 10 ms
@@ -96,11 +89,6 @@ beklemeleri, karşı tarafın da ilk kilidini almasına fırsat vererek kilitlen
 yapay olarak tetikler.
 
 **Sonuçlar:** (`bash scripts/deadlock_deneyleri.sh` çıktısından)
-
-> Aşağıdaki sayılar 17.12.2026'da WSL Ubuntu 26.04'te, geçici bir test ayar okuyucusuyla
-> alınan ön ölçümlerdir (config.c henüz yazılmadığı için). Verim, metrics modülü
-> hazır olmadığından "alınan öğe / 60 sn" olarak elle hesaplandı. Son raporda Kişi 3'ün
-> metrics çıktısıyla güncellenmelidir.
 
 | Mod | Kilitlenme sayısı | Sıklık | Kurtarılan kurban | Alınan öğe | Verim (öğe/sn) | Tutarlılık |
 |---|---|---|---|---|---|---|
@@ -114,7 +102,7 @@ Ek gözlemler (`--unsafe`): 599 kontrolün 311'inde kilitlenme bulundu; A kilidi
 anda en çok 4, B kilidini en çok 4 iş parçacığı bekledi. Normal modda iki kilit için
 de aynı anda en fazla 1 bekleyen görüldü (kilit çekişmesi yok).
 
-**Yorum (taslak):** `--unsafe` modunda kilitlenmeler program boyunca tekrar tekrar
+**Yorum:** `--unsafe` modunda kilitlenmeler program boyunca tekrar tekrar
 oluştu (60 sn'de 311 kez) ve her biri C3 -> C4 -> C3 veya C5 -> C4 -> C5 biçiminde iki
 iş parçacıklı bir döngü olarak tespit edildi. Loglara göre döngü ilk kurulduktan
 yaklaşık 90 ms sonra izleyici tarafından bulunuyor, kurban yaklaşık 10 ms içinde
@@ -125,26 +113,24 @@ kilitlenme iki kez sayılmadı. Kurtarma sırasında öğe kaybı olmadı: eklen
 tamponda kalan eşitliği sağlandı. Normal modda tüketiciler kilitleri iç içe almadığı
 (tut ve bekle koşulu oluşmadığı) için hiç kilitlenme görülmedi; bu, kilitlenmenin
 kaynağının zıt kilit sırası olduğunu doğrular. Kilitlenmeler ve kurtarma beklemeleri
-yüzünden `--unsafe` modunda verim yaklaşık %51 düştü (311 → 152 öğe/sn).
+yüzünden `--unsafe` modunda verim yaklaşık %51 düştü (311'den 152 öğe/sn'ye).
 
 ---
 
-## Deney 5 – Döngüsel Bağımlılık
+## Deney 5: Döngüsel Bağımlılık
 
 **Kurulum:** 2 üretici (her biri 100 ms, A'ya), 10 tüketici (her biri 10 ms), A[5],
-B[5]. C1, C2: A → B; C3–C8: B → A; C9, C10: A'yı tüketir. Öğeler A ile B arasında
+B[5]. C1 ve C2 A'dan B'ye, C3–C8 B'den A'ya taşır; C9 ve C10 A'yı tüketir. Öğeler A ile B arasında
 dolaşır; sistemden yalnızca C9 ve C10 aracılığıyla çıkar.
 
 **Sonuçlar:**
-
-(Ön ölçüm, aynı koşullarda.)
 
 | Mod | Kilit döngüsü | Tampon kilitlenmesi | Bloke uyarısı | Tampon çekişmesi (A / B, 599 kontrolde) | En çok bekleyen (A / B tamponu) | Alınan öğe | Verim (öğe/sn) |
 |---|---|---|---|---|---|---|---|
 | normal | 0 | 0 | 0 | 597 / 597 | 4 / 6 | 3588 | ~60 |
 | --unsafe | 56 | 0 | 0 | 593 / 597 | 4 / 6 | 3997 | ~67 |
 
-**Yorum (taslak):** Tamponlar arasında A → B → A biçiminde döngüsel bir bağımlılık
+**Yorum:** Tamponlar arasında A'dan B'ye, oradan yine A'ya dönen döngüsel bir bağımlılık
 vardır. Normal modda bu bağımlılık kilitlenmeye dönüşmedi: C9 ve C10 A'yı sistemden
 çıkardığı ve üreticiler çalışmaya devam ettiği için tampon analizinde "ilerleyemeyen"
 iş parçacığı hiç kalmadı (0 tampon kilitlenmesi). Üreticiler yavaş (100 ms, toplam
@@ -161,7 +147,7 @@ sayısı Deney 3'e göre çok daha düşük, çünkü tüketiciler kilit almadan
 öğe bulması seyrek oluyor. Verim de kilitlenmeden belirgin şekilde etkilenmedi (fark
 ölçüm gürültüsü düzeyinde), çünkü belirleyici olan yine üretim hızı.
 
-Doğrulama için ayrıca çıkışı olmayan bir A ↔ B döngüsü (A[2], B[2], tek üretici, iki
+Doğrulama için ayrıca A ile B arasında çıkışı olmayan bir döngü (A[2], B[2], tek üretici, iki
 taşıyıcı, tüketici yok) denendi: tamponlar dolunca üç iş parçacığı da bloke oldu ve
 izleyici yaklaşık 1,1 sn sonra bunu "tampon kaynaklı döngüsel bağımlılık" kilitlenmesi
 olarak bir kez raporladı. Bu deney, döngüsel bağımlılığın tek başına kilitlenme

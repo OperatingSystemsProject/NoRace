@@ -94,7 +94,7 @@ static int start_threads(void)
 // ---------------- KAPANIŞ ----------------
 
 // Önce "dur" diyoruz, sonra semaforda uyuyanları uyandırıyoruz. Ters sırada yapsaydık
-// uyanan iş parçacığı running'i hâlâ true görüp çalışmaya devam edebilirdi.
+// uyanan iş parçacığı running'i true görüp çalışmaya devam edebilirdi.
 static void stop_threads(int started)
 {
     atomic_store(&app.running, false);
@@ -106,7 +106,7 @@ static void stop_threads(int started)
     }
 }
 
-// Eklenen her öğe ya alınmış ya da hâlâ bir tamponda olmalı. Sayılar tutmuyorsa bir
+// Eklenen her öğe ya alınmış ya da bir tamponda duruyor olmalı. Sayılar tutmuyorsa bir
 // yarış durumu yüzünden öğe kaybolmuş ya da iki kez alınmış demektir.
 static bool check_totals(void)
 {
