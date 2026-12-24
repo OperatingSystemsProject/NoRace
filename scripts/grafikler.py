@@ -1,16 +1,30 @@
-# -*- coding: utf-8 -*-
-# Deney sonuçlarından rapordaki üç grafiği çizer.
-
 import matplotlib.pyplot as plt
 import numpy as np
 
-deneyler = ["Deney 1\n(Düşük Yük)", "Deney 2\n(Yüksek Yük)", "Deney 3\n(Kilitlenme)",
-            "Deney 4\n(Darboğaz)", "Deney 5\n(Döngüsel)"]
+deneyler = [
+    "Deney 1\n(Düşük Yük)",
+    "Deney 2\n(Yüksek Yük)",
+    "Deney 3\n(Kilitlenme)",
+    "Deney 4\n(Darboğaz)",
+    "Deney 5\n(Döngüsel)",
+]
 
-verim = [191.04, 900.57, 145.37, 79.26, 59.65]
-ort_bekleme = [0.066, 0.414, 10.022, 28.952, 39.274]
-tampon_bloke = [252.29 / 1000, 15457.64 / 1000, 230883.33 / 1000, 550602.50 / 1000, 562188.35 / 1000]
-kilit_bloke = [2792.31 / 1000, 74080.29 / 1000, 124327.22 / 1000, 521.07 / 1000, 448.34 / 1000]
+verim = [189.52, 869.52, 138.14, 79.30, 60.03]
+ort_bekleme = [0.165, 1.230, 21.970, 57.921, 78.083]
+tampon_bloke = [
+    667.17 / 1000,
+    30735.54 / 1000,
+    234797.84 / 1000,
+    550581.17 / 1000,
+    562114.00 / 1000,
+]
+kilit_bloke = [
+    3078.28 / 1000,
+    97607.51 / 1000,
+    129556.47 / 1000,
+    594.79 / 1000,
+    392.89 / 1000,
+]
 
 # 1. Verim (Throughput) Grafiği
 plt.figure(figsize=(8, 4.5))
@@ -19,11 +33,17 @@ plt.ylabel("Verim (öğe/sn)")
 plt.title("Deneylere Göre Sistem Verimi (Throughput)")
 plt.grid(axis="y", linestyle="--", alpha=0.5)
 for bar in bars:
-    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 15,
-             f"{bar.get_height():.1f}", ha="center", va="bottom", fontsize=9)
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height() + 15,
+        f"{bar.get_height():.1f}",
+        ha="center",
+        va="bottom",
+        fontsize=9,
+    )
 plt.tight_layout()
 plt.savefig("grafik_verim.png", dpi=300)
-plt.close()
+plt.show()
 
 # 2. Ortalama Bekleme Süresi Grafiği
 plt.figure(figsize=(8, 4.5))
@@ -32,11 +52,17 @@ plt.ylabel("Ortalama Bekleme (ms / işlem)")
 plt.title("Deneylere Göre İşlem Başına Ortalama Bekleme Süresi")
 plt.grid(axis="y", linestyle="--", alpha=0.5)
 for bar in bars:
-    plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.8,
-             f"{bar.get_height():.2f}", ha="center", va="bottom", fontsize=9)
+    plt.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height() + 1.5,
+        f"{bar.get_height():.2f}",
+        ha="center",
+        va="bottom",
+        fontsize=9,
+    )
 plt.tight_layout()
 plt.savefig("grafik_bekleme.png", dpi=300)
-plt.close()
+plt.show()
 
 # 3. Toplam Bloke Süresi Dağılımı (Tampon vs Kilit - Saniye cinsinden)
 x = np.arange(len(deneyler))
@@ -50,6 +76,4 @@ plt.legend()
 plt.grid(axis="y", linestyle="--", alpha=0.5)
 plt.tight_layout()
 plt.savefig("grafik_bloke.png", dpi=300)
-plt.close()
-
-print("Grafikler oluşturuldu.")
+plt.show()
