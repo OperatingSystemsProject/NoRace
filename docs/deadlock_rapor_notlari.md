@@ -67,7 +67,7 @@ yalnızca 1 saniyeden uzun beklemeler hesaba katılır.
 ### Kurtarma
 Kilit döngüsü bulunduğunda döngüdeki iş parçacıklarından en kısa süredir bekleyeni
 kurban seçilir (en az emeği boşa harcayan ve uzun bekleyenlere öncelik veren seçim).
-Kurbanın kilit beklemesi en geç 50 ms içinde "kurban seçildin" sonucuyla sona erer;
+Kurbanın kilit beklemesi yaklaşık 50 ms içinde "kurban seçildin" sonucuyla sona erer;
 kurban elindeki kilidi bırakır, kısa bir süre bekler ve işlemini baştan dener. Hiçbir
 iş parçacığı sonlandırılmaz ve hiçbir öğe kaybolmaz: kurban öğeyi henüz tampondan
 almadığı için işlem yarım kalmaz. Program sonunda yapılan "eklenen = alınan +
@@ -88,32 +88,36 @@ taşır. `--unsafe` modunda taşıyan tüketiciler iki kilidi iç içe ve zıt s
 beklemeleri, karşı tarafın da ilk kilidini almasına fırsat vererek kilitlenmeyi
 yapay olarak tetikler.
 
-**Sonuçlar:** (`bash scripts/deadlock_deneyleri.sh` çıktısından)
+**Sonuçlar:** (`outputs/deney3_ozet.txt` ve `outputs/deney3_normal_ozet.txt`)
 
-| Mod | Kilitlenme sayısı | Sıklık | Kurtarılan kurban | Alınan öğe | Verim (öğe/sn) | Tutarlılık |
-|---|---|---|---|---|---|---|
-| --unsafe | 311 | ~5,2 / sn | 311 | 9114 | ~152 | doğru (9122 = 9114 + 8) |
-| normal | 0 | 0 | 0 | 18652 | ~311 | doğru (18662 = 18652 + 10) |
+| Mod | Kilitlenme sayısı | Sıklık | Kurtarılan kurban | Alınan öğe | Verim (öğe/sn) | Ort. bekleme (ms) | Kilit beklemesi (ms) | Tutarlılık |
+|---|---|---|---|---|---|---|---|---|
+| --unsafe | 283 | 4,716 / sn | 283 | 8289 | 138,14 | 21,970 | 129.556,47 | doğru (8295 = 8289 + 6) |
+| normal | 0 | 0 | 0 | 18668 | 311,12 | 6,110 | 2.947,98 | doğru (18678 = 18668 + 10) |
 
-Kilit ve izleyici kodu ThreadSanitizer ile derlenip (`make tsan`) Deney 3 `--unsafe`
-modunda çalıştırıldı; hiçbir yarış durumu uyarısı çıkmadı.
+Program ThreadSanitizer ile derlenip (`make tsan`) Deney 3 ve Deney 5'in iki modunda da
+8'er saniye çalıştırıldı; hiçbir yarış durumu uyarısı çıkmadı.
 
-Ek gözlemler (`--unsafe`): 599 kontrolün 311'inde kilitlenme bulundu; A kilidini aynı
-anda en çok 4, B kilidini en çok 4 iş parçacığı bekledi. Normal modda iki kilit için
-de aynı anda en fazla 1 bekleyen görüldü (kilit çekişmesi yok).
+Ek gözlemler: `--unsafe` modunda 577 kontrolün 283'ünde kilitlenme bulundu; A kilidini
+aynı anda en çok 4, B kilidini en çok 3 iş parçacığı bekledi. Normal modda kilitlerde
+aynı anda en fazla 1 bekleyen görüldü (kilit çekişmesi yok).
 
-**Yorum:** `--unsafe` modunda kilitlenmeler program boyunca tekrar tekrar
-oluştu (60 sn'de 311 kez) ve her biri C3 -> C4 -> C3 veya C5 -> C4 -> C5 biçiminde iki
-iş parçacıklı bir döngü olarak tespit edildi. Loglara göre döngü ilk kurulduktan
-yaklaşık 90 ms sonra izleyici tarafından bulunuyor, kurban yaklaşık 10 ms içinde
-kilidini bırakıyor; yani her kilitlenme en fazla bir kontrol aralığı (100 ms) artı bir
-zaman aşımı (50 ms) içinde çözülüyor ve sistem hiç durmadan çalışmaya devam ediyor.
-Bulunan her kilitlenme için tam olarak bir kurban geri çekildi (311 = 311); aynı
-kilitlenme iki kez sayılmadı. Kurtarma sırasında öğe kaybı olmadı: eklenen = alınan +
-tamponda kalan eşitliği sağlandı. Normal modda tüketiciler kilitleri iç içe almadığı
-(tut ve bekle koşulu oluşmadığı) için hiç kilitlenme görülmedi; bu, kilitlenmenin
-kaynağının zıt kilit sırası olduğunu doğrular. Kilitlenmeler ve kurtarma beklemeleri
-yüzünden `--unsafe` modunda verim yaklaşık %51 düştü (311'den 152 öğe/sn'ye).
+**Yorum:** `--unsafe` modunda kilitlenmeler program boyunca tekrar tekrar oluştu
+(60 sn'de 283 kez). Hepsi iki iş parçacıklı bir döngüydü: 134'ü C3 ile C4, 149'u C5 ile
+C4 arasında oluştu. C4 hepsinde var, çünkü kilitleri ters sırada alan tek tüketici o.
+Loglara göre bir kilitlenme oluştuktan ortalama 54 ms sonra bulundu, kurban da bundan
+ortalama 36 ms sonra beklemeyi bıraktı. Yani bir kilitlenme ortalama 89 ms, en fazla
+170 ms sürdü. En kötü durumda 100 ms'lik kontrol aralığı ile 50 ms'lik zaman aşımının
+toplamı, yani 150 ms civarı bekleniyordu; ölçülen en uzun süre bunu biraz aştı. Bulunan
+her kilitlenme için tam olarak bir kurban geri çekildi (283 = 283). Kurtarma sırasında
+öğe kaybı olmadı: eklenen = alınan + tamponda kalan eşitliği sağlandı.
+
+Normal modda tüketiciler kilitleri iç içe almadığı (tut ve bekle koşulu oluşmadığı) için
+hiç kilitlenme görülmedi; iki modun farkı kilitlerin iç içe ve zıt sırada alınması
+olduğundan, kilitlenmenin kaynağı da budur. `--unsafe` modunda verim yaklaşık %56 düştü
+(311,12'den 138,14 öğe/sn'ye), işlem başına ortalama bekleme yaklaşık 3,6 katına, toplam
+kilit beklemesi ise yaklaşık 44 katına çıktı. Bu farkın bir kısmı kilitlenmelerden, bir
+kısmı da taşıyıcıların ilk kilidi tutarken bilerek 10 ms beklemesinden kaynaklanıyor.
 
 ---
 
@@ -123,29 +127,35 @@ yüzünden `--unsafe` modunda verim yaklaşık %51 düştü (311'den 152 öğe/s
 B[5]. C1 ve C2 A'dan B'ye, C3–C8 B'den A'ya taşır; C9 ve C10 A'yı tüketir. Öğeler A ile B arasında
 dolaşır; sistemden yalnızca C9 ve C10 aracılığıyla çıkar.
 
-**Sonuçlar:**
+**Sonuçlar:** (`outputs/deney5_ozet.txt` ve `outputs/deney5_unsafe_ozet.txt`)
 
-| Mod | Kilit döngüsü | Tampon kilitlenmesi | Bloke uyarısı | Tampon çekişmesi (A / B, 599 kontrolde) | En çok bekleyen (A / B tamponu) | Alınan öğe | Verim (öğe/sn) |
-|---|---|---|---|---|---|---|---|
-| normal | 0 | 0 | 0 | 597 / 597 | 4 / 6 | 3588 | ~60 |
-| --unsafe | 56 | 0 | 0 | 593 / 597 | 4 / 6 | 3997 | ~67 |
+| Mod | Kilitlenme sayısı | Sıklık | Tampon kilitlenmesi | Bloke uyarısı | Tampon çekişmesi (A / B) | En çok bekleyen (A / B tamponu) | Alınan öğe | Verim (öğe/sn) | Kilit beklemesi (ms) | Tutarlılık |
+|---|---|---|---|---|---|---|---|---|---|---|
+| normal | 0 | 0 | 0 | 0 | 598 / 598 (599 kontrol) | 4 / 6 | 3602 | 60,03 | 392,89 | doğru (3602 = 3602 + 0) |
+| --unsafe | 86 | 1,433 / sn | 0 | 12 | 572 / 590 (591 kontrol) | 4 / 6 | 3560 | 59,33 | 31.830,18 | doğru (3560 = 3560 + 0) |
 
 **Yorum:** Tamponlar arasında A'dan B'ye, oradan yine A'ya dönen döngüsel bir bağımlılık
 vardır. Normal modda bu bağımlılık kilitlenmeye dönüşmedi: C9 ve C10 A'yı sistemden
 çıkardığı ve üreticiler çalışmaya devam ettiği için tampon analizinde "ilerleyemeyen"
 iş parçacığı hiç kalmadı (0 tampon kilitlenmesi). Üreticiler yavaş (100 ms, toplam
 ~20 öğe/sn), tüketiciler hızlı (10 ms) olduğu için tüketiciler zamanlarının çoğunu
-boş tamponda öğe bekleyerek geçirdi: neredeyse her kontrolde A tamponunda 4'e, B
-tamponunda 6'ya kadar iş parçacığı öğe bekliyordu (kaynak çekişmesi), buna karşılık
-kilit çekişmesi hiç görülmedi. Darboğaz kilitler değil üretim hızıdır.
+boş tamponda öğe bekleyerek geçirdi: neredeyse her kontrolde aynı tamponda birden çok
+bekleyen vardı (A'da en çok 4, B'de en çok 6), buna karşılık kilit çekişmesi hiç
+görülmedi. Darboğaz kilitler değil üretim hızıdır.
 
 `--unsafe` modunda C1/C2 (önce A sonra B) ile C3–C8 (önce B sonra A) kilitleri zıt
 sırada aldığından, Deney 3'tekine benzer iki iş parçacıklı kilit döngüleri oluştu
-(60 sn'de 56 kez, ör. C2 -> C3 -> C2) ve hepsi kurban seçilerek çözüldü. Kilitlenme
-sayısı Deney 3'e göre çok daha düşük, çünkü tüketiciler kilit almadan önce semaforda
-öğe bekliyor ve sistemde dolaşan öğe sayısı az; iki taşıyıcının aynı anda zıt yönde
-öğe bulması seyrek oluyor. Verim de kilitlenmeden belirgin şekilde etkilenmedi (fark
-ölçüm gürültüsü düzeyinde), çünkü belirleyici olan yine üretim hızı.
+(60 sn'de 86 kez, ör. C2 -> C3 -> C2). Her döngüde C1 ya da C2 ile C3–C8'den biri vardı
+ve hepsi kurban seçilerek çözüldü (86 = 86); bir kilitlenme ortalama 91 ms, en fazla
+156 ms sürdü. Kilitlenme sayısı Deney 3'ün üçte birinden az, çünkü tüketiciler kilit
+almadan önce semaforda öğe bekliyor ve sistemde dolaşan öğe sayısı az; iki taşıyıcının
+aynı anda zıt yönde öğe bulması daha seyrek oluyor.
+
+Toplam kilit beklemesi yaklaşık 81 katına çıktığı halde (392,89 ms'den 31.830,18 ms'ye)
+verim neredeyse aynı kaldı (60,03 ve 59,33 öğe/sn). Bunun nedeni belirleyici olanın yine
+üretim hızı olması: `--unsafe` modunda bile toplam bloke süresinin yaklaşık %94'ü
+kilitte değil tamponda beklemekle geçti. 12 bloke uyarısının hepsi C3–C8'in boş B tamponunda 1 saniyeden
+biraz uzun öğe beklemesinden geldi; bunlar kilitlenme değil, kendiliğinden bitti.
 
 Doğrulama için ayrıca A ile B arasında çıkışı olmayan bir döngü (A[2], B[2], tek üretici, iki
 taşıyıcı, tüketici yok) denendi: tamponlar dolunca üç iş parçacığı da bloke oldu ve
