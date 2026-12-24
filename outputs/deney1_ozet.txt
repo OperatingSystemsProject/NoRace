@@ -1,24 +1,24 @@
-[   0.003] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
-[   0.005] [BİLGİ   ] main: 4 iş parçacığı başladı, süre 60 sn
-[  60.006] [BİLGİ   ] main: iş parçacıkları durduruluyor
-[  60.076] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
-[  60.078] [BİLGİ   ] izleyici: özet: A kilidi: 7 kontrolde çekişme, aynı anda en çok 2 bekleyen; A tamponu: 0 kontrolde çekişme, en çok 1 bekleyen
-[  60.079] [BİLGİ   ] main: eklenen 11466 = alınan 11463 + tamponda kalan 3: doğru
+[   0.005] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
+[   0.009] [BİLGİ   ] main: 4 iş parçacığı başladı, süre 60 sn
+[  60.011] [BİLGİ   ] main: iş parçacıkları durduruluyor
+[  60.117] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
+[  60.119] [BİLGİ   ] izleyici: özet: A kilidi: 7 kontrolde çekişme, aynı anda en çok 3 bekleyen; A tamponu: 0 kontrolde çekişme, en çok 1 bekleyen
+[  60.124] [BİLGİ   ] main: eklenen 11376 = alınan 11372 + tamponda kalan 4: doğru
 
 ==================== PERFORMANS RAPORU ====================
 Thread   Uretilen Tuketilen    Tampon(ms)    Kilit(ms)     Bloke(ms)
 -----------------------------------------------------------
-P1           5728        0         31.76       733.11        764.87
-P2           5738        0         19.79       700.00        719.78
-C1              0     5722        132.21       701.25        833.46
-C2              0     5741         68.53       657.96        726.49
+P1           5696        0         19.62       816.37        835.99
+P2           5680        0         13.39       931.99        945.38
+C1              0     5693        349.55       622.68        972.23
+C2              0     5679        284.62       707.25        991.86
 -----------------------------------------------------------
 Calisma suresi      : 60.00 sn
-Toplam uretim       : 11466 oge
-Toplam tuketim      : 11463 oge
-Verim (Throughput)  : 191.04 oge/sn
-Ortalama bekleme    : 0.066 ms (islem basina)
-Toplam bloke suresi : 3044.60 ms (tampon: 252.29 ms, kilit: 2792.31 ms)
+Toplam uretim       : 11376 oge
+Toplam tuketim      : 11372 oge
+Verim (Throughput)  : 189.52 oge/sn
+Ortalama bekleme    : 0.165 ms (islem basina)
+Toplam bloke suresi : 3745.45 ms (tampon: 667.17 ms, kilit: 3078.28 ms)
 Kilitlenme (Deadlock): 0 kez (0.000 /sn)
-CPU kullanimi       : 2.22% (user: 0.722 sn, sys: 0.611 sn)
+CPU kullanimi       : 2.29% (user: 0.644 sn, sys: 0.729 sn)
 ===========================================================

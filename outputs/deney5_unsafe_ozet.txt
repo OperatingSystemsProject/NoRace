@@ -1,0 +1,475 @@
+[   0.002] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
+[   0.003] [BİLGİ   ] main: 12 iş parçacığı başladı, süre 60 sn, --unsafe açık
+[   0.102] [DEADLOCK] izleyici: KİLİTLENME #1 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[   0.104] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 82 ms)
+[   0.107] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 84 ms)
+[   0.110] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.124] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   0.215] [DEADLOCK] izleyici: KİLİTLENME #2 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[   0.219] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 73 ms)
+[   0.221] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 75 ms)
+[   0.223] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.246] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   0.325] [DEADLOCK] izleyici: KİLİTLENME #3 bulundu (döngüsel bekleme): C1 -> C5 -> C1
+[   0.328] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C5'de, 68 ms)
+[   0.330] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C1'de, 71 ms)
+[   0.333] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.360] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   0.437] [DEADLOCK] izleyici: KİLİTLENME #4 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[   0.440] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 68 ms)
+[   0.443] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 72 ms)
+[   0.446] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.472] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   0.550] [DEADLOCK] izleyici: KİLİTLENME #5 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[   0.552] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 67 ms)
+[   0.553] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 68 ms)
+[   0.555] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.586] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   0.657] [DEADLOCK] izleyici: KİLİTLENME #6 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[   0.659] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 62 ms)
+[   0.661] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 64 ms)
+[   0.664] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.698] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   0.768] [DEADLOCK] izleyici: KİLİTLENME #7 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[   0.775] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 64 ms)
+[   0.778] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 181 ms)
+[   0.780] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.812] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   0.881] [DEADLOCK] izleyici: KİLİTLENME #8 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[   0.883] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 48 ms)
+[   0.884] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 50 ms)
+[   0.885] [DEADLOCK] izleyici: kurtarma: C7 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.935] [DEADLOCK] C7: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   0.987] [DEADLOCK] izleyici: KİLİTLENME #9 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[   0.988] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 41 ms)
+[   0.989] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 42 ms)
+[   0.990] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   0.997] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.092] [DEADLOCK] izleyici: KİLİTLENME #10 bulundu (döngüsel bekleme): C1 -> C8 -> C1
+[   1.093] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C8'de, 84 ms)
+[   1.096] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C1'de, 149 ms)
+[   1.097] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.109] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.198] [DEADLOCK] izleyici: KİLİTLENME #11 bulundu (döngüsel bekleme): C2 -> C7 -> C2
+[   1.203] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C7'de, 82 ms)
+[   1.204] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C2'de, 83 ms)
+[   1.206] [DEADLOCK] izleyici: kurtarma: C7 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.207] [BİLGİ   ] izleyici: bloke: C4, B tamponunda 1052 ms'dir öğe (tampon boş) bekliyor
+[   1.221] [DEADLOCK] C7: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   1.309] [DEADLOCK] izleyici: KİLİTLENME #12 bulundu (döngüsel bekleme): C1 -> C4 -> C1
+[   1.310] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C4'de, 78 ms)
+[   1.312] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C1'de, 79 ms)
+[   1.313] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.333] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.417] [DEADLOCK] izleyici: KİLİTLENME #13 bulundu (döngüsel bekleme): C2 -> C7 -> C2
+[   1.418] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C7'de, 73 ms)
+[   1.420] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C2'de, 75 ms)
+[   1.422] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.424] [BİLGİ   ] izleyici: bloke: C5, B tamponunda 1045 ms'dir öğe (tampon boş) bekliyor
+[   1.445] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.526] [DEADLOCK] izleyici: KİLİTLENME #14 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[   1.527] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 70 ms)
+[   1.529] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 184 ms)
+[   1.530] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.558] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.632] [DEADLOCK] izleyici: KİLİTLENME #15 bulundu (döngüsel bekleme): C1 -> C5 -> C1
+[   1.634] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C5'de, 54 ms)
+[   1.635] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C1'de, 56 ms)
+[   1.641] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.645] [BİLGİ   ] izleyici: bloke: C6, B tamponunda 1034 ms'dir öğe (tampon boş) bekliyor
+[   1.680] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.752] [DEADLOCK] izleyici: KİLİTLENME #16 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[   1.753] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 51 ms)
+[   1.754] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 52 ms)
+[   1.755] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.803] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   1.856] [DEADLOCK] izleyici: KİLİTLENME #17 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[   1.858] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 43 ms)
+[   1.860] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 44 ms)
+[   1.862] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.866] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   1.966] [DEADLOCK] izleyici: KİLİTLENME #18 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[   1.967] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 89 ms)
+[   1.970] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 154 ms)
+[   1.972] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   1.979] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   2.074] [DEADLOCK] izleyici: KİLİTLENME #19 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[   2.075] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 83 ms)
+[   2.077] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 84 ms)
+[   2.080] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.093] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   2.183] [DEADLOCK] izleyici: KİLİTLENME #20 bulundu (döngüsel bekleme): C1 -> C8 -> C1
+[   2.185] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C8'de, 80 ms)
+[   2.186] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C1'de, 81 ms)
+[   2.188] [DEADLOCK] izleyici: kurtarma: C8 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.206] [DEADLOCK] C8: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   2.289] [DEADLOCK] izleyici: KİLİTLENME #21 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[   2.292] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 187 ms)
+[   2.295] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 72 ms)
+[   2.299] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.324] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   2.401] [DEADLOCK] izleyici: KİLİTLENME #22 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[   2.403] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 66 ms)
+[   2.407] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 70 ms)
+[   2.411] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.437] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   2.513] [DEADLOCK] izleyici: KİLİTLENME #23 bulundu (döngüsel bekleme): C1 -> C4 -> C1
+[   2.515] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C4'de, 66 ms)
+[   2.517] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C1'de, 68 ms)
+[   2.518] [DEADLOCK] izleyici: kurtarma: C4 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.550] [DEADLOCK] C4: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   2.620] [DEADLOCK] izleyici: KİLİTLENME #24 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[   2.621] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 172 ms)
+[   2.625] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 63 ms)
+[   2.628] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.630] [BİLGİ   ] izleyici: bloke: C7, B tamponunda 1050 ms'dir öğe (tampon boş) bekliyor
+[   2.662] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   2.734] [DEADLOCK] izleyici: KİLİTLENME #25 bulundu (döngüsel bekleme): C2 -> C4 -> C2
+[   2.736] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C4'de, 61 ms)
+[   2.738] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C2'de, 63 ms)
+[   2.746] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.747] [BİLGİ   ] izleyici: bloke: C5, B tamponunda 1042 ms'dir öğe (tampon boş) bekliyor
+[   2.775] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   2.849] [DEADLOCK] izleyici: KİLİTLENME #26 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[   2.851] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 62 ms)
+[   2.853] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 64 ms)
+[   2.855] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   2.890] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   2.957] [DEADLOCK] izleyici: KİLİTLENME #27 bulundu (döngüsel bekleme): C2 -> C7 -> C2
+[   2.959] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C7'de, 56 ms)
+[   2.960] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C2'de, 171 ms)
+[   2.961] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   3.003] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   3.062] [DEADLOCK] izleyici: KİLİTLENME #28 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[   3.064] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 48 ms)
+[   3.065] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 49 ms)
+[   3.069] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   3.073] [BİLGİ   ] izleyici: bloke: C3, B tamponunda 1070 ms'dir öğe (tampon boş) bekliyor
+[   3.116] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   3.175] [DEADLOCK] izleyici: KİLİTLENME #29 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[   3.177] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 49 ms)
+[   3.178] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 162 ms)
+[   3.179] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   3.229] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   3.282] [DEADLOCK] izleyici: KİLİTLENME #30 bulundu (döngüsel bekleme): C2 -> C5 -> C2
+[   3.283] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C5'de, 32 ms)
+[   3.285] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C2'de, 34 ms)
+[   3.286] [DEADLOCK] izleyici: kurtarma: C5 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   3.302] [DEADLOCK] C5: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   3.388] [DEADLOCK] izleyici: KİLİTLENME #31 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[   3.389] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 44 ms)
+[   3.391] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 46 ms)
+[   3.393] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   3.396] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   7.508] [DEADLOCK] izleyici: KİLİTLENME #32 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[   7.510] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 45 ms)
+[   7.511] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 55 ms)
+[   7.513] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   7.565] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   7.616] [DEADLOCK] izleyici: KİLİTLENME #33 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[   7.621] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 33 ms)
+[   7.623] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 35 ms)
+[   7.624] [DEADLOCK] izleyici: kurtarma: C7 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   7.638] [DEADLOCK] C7: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[   7.726] [DEADLOCK] izleyici: KİLİTLENME #34 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[   7.728] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 40 ms)
+[   7.730] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 41 ms)
+[   7.731] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   7.739] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   7.833] [DEADLOCK] izleyici: KİLİTLENME #35 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[   7.835] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 48 ms)
+[   7.840] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 53 ms)
+[   7.841] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   7.887] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[   7.945] [DEADLOCK] izleyici: KİLİTLENME #36 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[   7.947] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 36 ms)
+[   7.948] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 38 ms)
+[   7.950] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[   7.961] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  17.581] [DEADLOCK] izleyici: KİLİTLENME #37 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  17.583] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 98 ms)
+[  17.585] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 100 ms)
+[  17.591] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  17.638] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  17.693] [DEADLOCK] izleyici: KİLİTLENME #38 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  17.695] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 35 ms)
+[  17.698] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 37 ms)
+[  17.699] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  17.711] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  17.801] [DEADLOCK] izleyici: KİLİTLENME #39 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  17.803] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 42 ms)
+[  17.805] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 44 ms)
+[  17.808] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  17.811] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  17.910] [DEADLOCK] izleyici: KİLİTLENME #40 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  17.912] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 78 ms)
+[  17.913] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 79 ms)
+[  17.914] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  17.935] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  18.015] [DEADLOCK] izleyici: KİLİTLENME #41 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[  18.017] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 70 ms)
+[  18.018] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 71 ms)
+[  18.019] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.047] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  18.120] [DEADLOCK] izleyici: KİLİTLENME #42 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  18.122] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 60 ms)
+[  18.124] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 62 ms)
+[  18.125] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.162] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  18.227] [DEADLOCK] izleyici: KİLİTLENME #43 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[  18.229] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 54 ms)
+[  18.232] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 170 ms)
+[  18.235] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.276] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  18.341] [DEADLOCK] izleyici: KİLİTLENME #44 bulundu (döngüsel bekleme): C2 -> C7 -> C2
+[  18.343] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C7'de, 43 ms)
+[  18.345] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C2'de, 46 ms)
+[  18.347] [DEADLOCK] izleyici: kurtarma: C7 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.350] [DEADLOCK] C7: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  18.449] [DEADLOCK] izleyici: KİLİTLENME #45 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  18.450] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 50 ms)
+[  18.452] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 52 ms)
+[  18.454] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.501] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  18.557] [DEADLOCK] izleyici: KİLİTLENME #46 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[  18.558] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 35 ms)
+[  18.560] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 36 ms)
+[  18.561] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.574] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  18.663] [DEADLOCK] izleyici: KİLİTLENME #47 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[  18.665] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 68 ms)
+[  18.666] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 69 ms)
+[  18.667] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.698] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  18.769] [DEADLOCK] izleyici: KİLİTLENME #48 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[  18.771] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 51 ms)
+[  18.773] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 52 ms)
+[  18.774] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.821] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  18.980] [DEADLOCK] izleyici: KİLİTLENME #49 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[  18.981] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 38 ms)
+[  18.984] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 40 ms)
+[  18.987] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  18.994] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  19.093] [DEADLOCK] izleyici: KİLİTLENME #50 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  19.095] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 51 ms)
+[  19.101] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 57 ms)
+[  19.103] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.144] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  19.206] [DEADLOCK] izleyici: KİLİTLENME #51 bulundu (döngüsel bekleme): C1 -> C8 -> C1
+[  19.208] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C8'de, 42 ms)
+[  19.209] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C1'de, 43 ms)
+[  19.210] [DEADLOCK] izleyici: kurtarma: C8 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.216] [DEADLOCK] C8: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  19.312] [DEADLOCK] izleyici: KİLİTLENME #52 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  19.314] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 55 ms)
+[  19.315] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 56 ms)
+[  19.317] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.360] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  19.422] [DEADLOCK] izleyici: KİLİTLENME #53 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[  19.424] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 51 ms)
+[  19.432] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 173 ms)
+[  19.433] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.473] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  19.535] [DEADLOCK] izleyici: KİLİTLENME #54 bulundu (döngüsel bekleme): C2 -> C7 -> C2
+[  19.536] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C7'de, 40 ms)
+[  19.537] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C2'de, 42 ms)
+[  19.539] [DEADLOCK] izleyici: kurtarma: C7 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.546] [DEADLOCK] C7: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  19.640] [DEADLOCK] izleyici: KİLİTLENME #55 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[  19.642] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 74 ms)
+[  19.643] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 75 ms)
+[  19.645] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.669] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  19.748] [DEADLOCK] izleyici: KİLİTLENME #56 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  19.749] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 58 ms)
+[  19.751] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 60 ms)
+[  19.752] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.792] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  19.854] [DEADLOCK] izleyici: KİLİTLENME #57 bulundu (döngüsel bekleme): C1 -> C5 -> C1
+[  19.855] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C5'de, 41 ms)
+[  19.857] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C1'de, 43 ms)
+[  19.861] [DEADLOCK] izleyici: kurtarma: C5 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  19.915] [DEADLOCK] C5: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  21.773] [DEADLOCK] izleyici: KİLİTLENME #58 bulundu (döngüsel bekleme): C2 -> C4 -> C2
+[  21.777] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C4'de, 22 ms)
+[  21.779] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C2'de, 24 ms)
+[  21.781] [DEADLOCK] izleyici: kurtarma: C4 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  21.805] [DEADLOCK] C4: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  21.886] [DEADLOCK] izleyici: KİLİTLENME #59 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[  21.888] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 33 ms)
+[  21.894] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 38 ms)
+[  21.895] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  21.906] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  40.247] [DEADLOCK] izleyici: KİLİTLENME #60 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  40.249] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 77 ms)
+[  40.251] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 82 ms)
+[  40.253] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.273] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  40.356] [DEADLOCK] izleyici: KİLİTLENME #61 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  40.358] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 62 ms)
+[  40.359] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 64 ms)
+[  40.361] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.396] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  40.467] [DEADLOCK] izleyici: KİLİTLENME #62 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[  40.469] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 51 ms)
+[  40.470] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 52 ms)
+[  40.471] [DEADLOCK] izleyici: kurtarma: C6 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.518] [DEADLOCK] C6: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  40.574] [DEADLOCK] izleyici: KİLİTLENME #63 bulundu (döngüsel bekleme): C1 -> C4 -> C1
+[  40.578] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C4'de, 47 ms)
+[  40.582] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C1'de, 51 ms)
+[  40.583] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.631] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  40.685] [DEADLOCK] izleyici: KİLİTLENME #64 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[  40.687] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 43 ms)
+[  40.688] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 45 ms)
+[  40.689] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.693] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  40.790] [DEADLOCK] izleyici: KİLİTLENME #65 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  40.792] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 87 ms)
+[  40.793] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 150 ms)
+[  40.794] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.805] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  40.896] [DEADLOCK] izleyici: KİLİTLENME #66 bulundu (döngüsel bekleme): C1 -> C5 -> C1
+[  40.898] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C5'de, 70 ms)
+[  40.899] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C1'de, 72 ms)
+[  40.901] [DEADLOCK] izleyici: kurtarma: C5 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  40.928] [DEADLOCK] C5: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  41.003] [DEADLOCK] izleyici: KİLİTLENME #67 bulundu (döngüsel bekleme): C2 -> C7 -> C2
+[  41.008] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C7'de, 67 ms)
+[  41.010] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C2'de, 69 ms)
+[  41.013] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.041] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  41.118] [DEADLOCK] izleyici: KİLİTLENME #68 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[  41.120] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 44 ms)
+[  41.122] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 181 ms)
+[  41.124] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.126] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  41.225] [DEADLOCK] izleyici: KİLİTLENME #69 bulundu (döngüsel bekleme): C2 -> C5 -> C2
+[  41.227] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C5'de, 89 ms)
+[  41.230] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C2'de, 92 ms)
+[  41.235] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.239] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  41.337] [DEADLOCK] izleyici: KİLİTLENME #70 bulundu (döngüsel bekleme): C1 -> C5 -> C1
+[  41.340] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C5'de, 86 ms)
+[  41.341] [DEADLOCK] izleyici:   C5: B kilidini tutuyor, A kilidini bekliyor (C1'de, 203 ms)
+[  41.343] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.344] [BİLGİ   ] izleyici: bloke: C3, B tamponunda 1052 ms'dir öğe (tampon boş) bekliyor
+[  41.354] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  41.447] [DEADLOCK] izleyici: KİLİTLENME #71 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  41.449] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 72 ms)
+[  41.452] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 75 ms)
+[  41.457] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.462] [BİLGİ   ] izleyici: bloke: C8, B tamponunda 1029 ms'dir öğe (tampon boş) bekliyor
+[  41.478] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  41.566] [DEADLOCK] izleyici: KİLİTLENME #72 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[  41.567] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 77 ms)
+[  41.568] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 78 ms)
+[  41.570] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.591] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  41.674] [DEADLOCK] izleyici: KİLİTLENME #73 bulundu (döngüsel bekleme): C1 -> C8 -> C1
+[  41.675] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C8'de, 72 ms)
+[  41.677] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C1'de, 187 ms)
+[  41.679] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.680] [BİLGİ   ] izleyici: bloke: C4, B tamponunda 1030 ms'dir öğe (tampon boş) bekliyor
+[  41.704] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  41.782] [DEADLOCK] izleyici: KİLİTLENME #74 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[  41.784] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 69 ms)
+[  41.786] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 70 ms)
+[  41.787] [DEADLOCK] izleyici: kurtarma: C3 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.817] [DEADLOCK] C3: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  41.891] [DEADLOCK] izleyici: KİLİTLENME #75 bulundu (döngüsel bekleme): C1 -> C4 -> C1
+[  41.893] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C4'de, 63 ms)
+[  41.895] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C1'de, 65 ms)
+[  41.897] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  41.899] [BİLGİ   ] izleyici: bloke: C6, B tamponunda 1074 ms'dir öğe (tampon boş) bekliyor
+[  41.930] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.001] [DEADLOCK] izleyici: KİLİTLENME #76 bulundu (döngüsel bekleme): C2 -> C4 -> C2
+[  42.003] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C4'de, 62 ms)
+[  42.006] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C2'de, 176 ms)
+[  42.008] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.042] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.110] [DEADLOCK] izleyici: KİLİTLENME #77 bulundu (döngüsel bekleme): C1 -> C3 -> C1
+[  42.112] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C3'de, 58 ms)
+[  42.114] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C1'de, 59 ms)
+[  42.116] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.156] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.218] [DEADLOCK] izleyici: KİLİTLENME #78 bulundu (döngüsel bekleme): C2 -> C3 -> C2
+[  42.220] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C3'de, 52 ms)
+[  42.223] [DEADLOCK] izleyici:   C3: B kilidini tutuyor, A kilidini bekliyor (C2'de, 168 ms)
+[  42.225] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.229] [BİLGİ   ] izleyici: bloke: C7, B tamponunda 1080 ms'dir öğe (tampon boş) bekliyor
+[  42.269] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.331] [DEADLOCK] izleyici: KİLİTLENME #79 bulundu (döngüsel bekleme): C2 -> C6 -> C2
+[  42.337] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C6'de, 45 ms)
+[  42.340] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C2'de, 48 ms)
+[  42.342] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.392] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.446] [DEADLOCK] izleyici: KİLİTLENME #80 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  42.448] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 43 ms)
+[  42.449] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 158 ms)
+[  42.451] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.456] [BİLGİ   ] izleyici: bloke: C5, B tamponunda 1080 ms'dir öğe (tampon boş) bekliyor
+[  42.505] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.558] [DEADLOCK] izleyici: KİLİTLENME #81 bulundu (döngüsel bekleme): C1 -> C7 -> C1
+[  42.561] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C7'de, 33 ms)
+[  42.570] [DEADLOCK] izleyici:   C7: B kilidini tutuyor, A kilidini bekliyor (C1'de, 41 ms)
+[  42.571] [DEADLOCK] izleyici: kurtarma: C7 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.579] [DEADLOCK] C7: kurban seçildi, A kilidini beklemekten vazgeçiyor
+[  42.674] [DEADLOCK] izleyici: KİLİTLENME #82 bulundu (döngüsel bekleme): C1 -> C8 -> C1
+[  42.675] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C8'de, 53 ms)
+[  42.676] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C1'de, 54 ms)
+[  42.678] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.723] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  42.780] [DEADLOCK] izleyici: KİLİTLENME #83 bulundu (döngüsel bekleme): C1 -> C4 -> C1
+[  42.781] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C4'de, 35 ms)
+[  42.782] [DEADLOCK] izleyici:   C4: B kilidini tutuyor, A kilidini bekliyor (C1'de, 36 ms)
+[  42.783] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  42.796] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  52.813] [DEADLOCK] izleyici: KİLİTLENME #84 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[  52.818] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 96 ms)
+[  52.820] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 97 ms)
+[  52.823] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  52.873] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  52.925] [DEADLOCK] izleyici: KİLİTLENME #85 bulundu (döngüsel bekleme): C2 -> C8 -> C2
+[  52.930] [DEADLOCK] izleyici:   C2: A kilidini tutuyor, B kilidini bekliyor (C8'de, 34 ms)
+[  52.933] [DEADLOCK] izleyici:   C8: B kilidini tutuyor, A kilidini bekliyor (C2'de, 37 ms)
+[  52.934] [DEADLOCK] izleyici: kurtarma: C2 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  52.946] [DEADLOCK] C2: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  54.741] [DEADLOCK] izleyici: KİLİTLENME #86 bulundu (döngüsel bekleme): C1 -> C6 -> C1
+[  54.744] [DEADLOCK] izleyici:   C1: A kilidini tutuyor, B kilidini bekliyor (C6'de, 31 ms)
+[  54.745] [DEADLOCK] izleyici:   C6: B kilidini tutuyor, A kilidini bekliyor (C1'de, 32 ms)
+[  54.747] [DEADLOCK] izleyici: kurtarma: C1 kurban seçildi, kilidini bırakıp işlemini baştan deneyecek
+[  54.763] [DEADLOCK] C1: kurban seçildi, B kilidini beklemekten vazgeçiyor
+[  60.005] [BİLGİ   ] main: iş parçacıkları durduruluyor
+[  60.063] [BİLGİ   ] izleyici: özet: 591 kontrol, 86 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 12 bloke uyarısı
+[  60.065] [BİLGİ   ] izleyici: özet: A kilidi: 62 kontrolde çekişme, aynı anda en çok 4 bekleyen; A tamponu: 572 kontrolde çekişme, en çok 4 bekleyen
+[  60.067] [BİLGİ   ] izleyici: özet: B kilidi: 23 kontrolde çekişme, aynı anda en çok 3 bekleyen; B tamponu: 590 kontrolde çekişme, en çok 6 bekleyen
+[  60.069] [BİLGİ   ] main: eklenen 3560 = alınan 3560 + tamponda kalan 0: doğru
+
+==================== PERFORMANS RAPORU ====================
+Thread   Uretilen Tuketilen    Tampon(ms)    Kilit(ms)     Bloke(ms)
+-----------------------------------------------------------
+P1            564        0       1252.59      2113.63       3366.22
+P2            568        0       1078.55      1922.21       3000.76
+C1            605      605      40704.87      6248.31      46953.18
+C2            609      609      41379.31      5592.14      46971.44
+C3            201      201      53167.37      2577.24      55744.61
+C4            207      207      54707.72       973.05      55680.78
+C5            210      210      54713.22       892.54      55605.75
+C6            208      208      52254.92      3302.79      55557.71
+C7            191      191      54354.01      1608.30      55962.30
+C8            197      197      54465.24      1435.97      55901.21
+C9              0      565      51465.54      2706.16      54171.69
+C10             0      567      51699.02      2457.85      54156.88
+-----------------------------------------------------------
+Calisma suresi      : 60.00 sn
+Toplam uretim       : 3560 oge
+Toplam tuketim      : 3560 oge
+Verim (Throughput)  : 59.33 oge/sn
+Ortalama bekleme    : 76.274 ms (islem basina)
+Toplam bloke suresi : 543072.54 ms (tampon: 511242.36 ms, kilit: 31830.18 ms)
+Kilitlenme (Deadlock): 86 kez (1.433 /sn)
+CPU kullanimi       : 1.34% (user: 0.240 sn, sys: 0.566 sn)
+===========================================================

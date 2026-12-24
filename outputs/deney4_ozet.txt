@@ -1,34 +1,34 @@
-[   0.002] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
-[   0.004] [BİLGİ   ] main: 14 iş parçacığı başladı, süre 60 sn
-[  60.005] [BİLGİ   ] main: iş parçacıkları durduruluyor
-[  60.078] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
-[  60.080] [BİLGİ   ] izleyici: özet: A kilidi: 0 kontrolde çekişme, aynı anda en çok 1 bekleyen; A tamponu: 598 kontrolde çekişme, en çok 10 bekleyen
-[  60.082] [BİLGİ   ] main: eklenen 4757 = alınan 4756 + tamponda kalan 1: doğru
+[   0.007] [BİLGİ   ] izleyici: kilitlenme izlemesi başladı (100 ms'de bir kontrol)
+[   0.008] [BİLGİ   ] main: 14 iş parçacığı başladı, süre 60 sn
+[  60.009] [BİLGİ   ] main: iş parçacıkları durduruluyor
+[  60.097] [BİLGİ   ] izleyici: özet: 599 kontrol, 0 kilit döngüsü, 0 tampon kaynaklı kilitlenme, 0 bloke uyarısı
+[  60.101] [BİLGİ   ] izleyici: özet: A kilidi: 0 kontrolde çekişme, aynı anda en çok 1 bekleyen; A tamponu: 598 kontrolde çekişme, en çok 10 bekleyen
+[  60.104] [BİLGİ   ] main: eklenen 4758 = alınan 4758 + tamponda kalan 0: doğru
 
 ==================== PERFORMANS RAPORU ====================
 Thread   Uretilen Tuketilen    Tampon(ms)    Kilit(ms)     Bloke(ms)
 -----------------------------------------------------------
-P1           1189        0          0.32       105.23        105.55
-P2           1191        0          0.32        61.31         61.64
-P3           1188        0          0.35        68.39         68.74
-P4           1189        0          0.38        93.68         94.06
-C1              0      477      55024.18        31.63      55055.81
-C2              0      477      55058.42        15.41      55073.83
-C3              0      477      55054.49        17.29      55071.78
-C4              0      470      55110.96        16.48      55127.44
-C5              0      477      55046.59         7.44      55054.03
-C6              0      470      55115.47        16.32      55131.79
-C7              0      475      55064.36        25.81      55090.17
-C8              0      479      55030.69        17.03      55047.72
-C9              0      479      55023.01        21.29      55044.30
-C10             0      475      55072.96        23.76      55096.72
+P1           1189        0          0.26       100.65        100.91
+P2           1191        0          0.31        57.75         58.06
+P3           1189        0          0.29        97.73         98.03
+P4           1189        0          0.30        80.86         81.16
+C1              0      476      55056.23        13.79      55070.02
+C2              0      476      55056.98        31.84      55088.83
+C3              0      478      55037.96        32.16      55070.11
+C4              0      480      55020.12        20.88      55041.00
+C5              0      478      55043.54        20.94      55064.48
+C6              0      481      55011.24        17.96      55029.20
+C7              0      473      55080.73        27.44      55108.18
+C8              0      473      55090.02        26.58      55116.60
+C9              0      473      55068.94        39.45      55108.39
+C10             0      470      55114.24        26.76      55140.99
 -----------------------------------------------------------
 Calisma suresi      : 60.00 sn
-Toplam uretim       : 4757 oge
-Toplam tuketim      : 4756 oge
-Verim (Throughput)  : 79.26 oge/sn
-Ortalama bekleme    : 28.952 ms (islem basina)
-Toplam bloke suresi : 551123.57 ms (tampon: 550602.50 ms, kilit: 521.07 ms)
+Toplam uretim       : 4758 oge
+Toplam tuketim      : 4758 oge
+Verim (Throughput)  : 79.30 oge/sn
+Ortalama bekleme    : 57.921 ms (islem basina)
+Toplam bloke suresi : 551175.96 ms (tampon: 550581.17 ms, kilit: 594.79 ms)
 Kilitlenme (Deadlock): 0 kez (0.000 /sn)
-CPU kullanimi       : 1.53% (user: 0.316 sn, sys: 0.601 sn)
+CPU kullanimi       : 1.45% (user: 0.262 sn, sys: 0.607 sn)
 ===========================================================
