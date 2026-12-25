@@ -63,8 +63,10 @@ void *consumer_run(void *arg)
     SystemContext      *system   = context->system;
     const ThreadConfig *settings = &system->config.threads[context->thread_id];
 
-    // Yalnızca iki tamponla çalışan tüketiciler iki kilit isteyebilir.
-    bool nested = system->config.unsafe_mode && settings->output != NO_BUFFER;
+    // Yalnızca iki farklı tamponla çalışan tüketiciler iki kilit isteyebilir. Aynı
+    // tampondan alıp ona ekleyen, iç içe kilit isteseydi kendi tuttuğu kilidi beklerdi.
+    bool nested = system->config.unsafe_mode && settings->output != NO_BUFFER &&
+                  settings->output != settings->input;
 
     while (atomic_load(&system->running)) {
         BufferResult result = nested ? consume_one_nested(context, settings)

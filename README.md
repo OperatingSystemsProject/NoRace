@@ -4,8 +4,6 @@
 Sınırlı tamponlar üzerinde çalışan çok iş parçacıklı üretici-tüketici sistemi
 ve kilitlenme (deadlock) tespiti. C ve pthread ile yazılmıştır.
 
-> Durum: geliştirme aşamasında.
-
 ## Derleme (Ubuntu / WSL)
 
 ```bash
@@ -19,6 +17,11 @@ make
 ./norace configs/deney1.txt
 ./norace configs/deney3.txt --unsafe   # bilerek kilitlenen deney
 ```
+
+`--unsafe` verilince iki tamponla çalışan tüketiciler ilk kilidi bırakmadan ikincisini
+de istiyor. Kilitler ters sırada alındığı için kilitlenme oluşuyor, izleyici de bunu
+bulup çözüyor. Bu modu kilitlenme tespitini denemek için ekledik. Seçenek verilmezse
+kilitler tek tek alınıyor ve bu tür kilitlenme oluşmuyor.
 
 Ayrıntıları ekran yerine dosyaya yazmak için:
 
